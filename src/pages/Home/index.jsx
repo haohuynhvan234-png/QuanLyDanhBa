@@ -4,14 +4,30 @@ import AddContactSection from "@/components/AddContactSection";
 import ContactListSection from "@/components/ContactListSection";
 
 export const Home = () => {
-  const [contacts, setContacts] = useState([]);
+  const [contacts, setContacts] = useState(() => {
+    const savedContacts = localStorage.getItem("contacts");
+    return savedContacts ? JSON.parse(savedContacts) : [];
+  });
   const [editingContact, setEditingContact] = useState(null);
-  const [darkMode, setDarkMode] = useState(false);
+  //tạo state darkMode, mặc định là false (light mode), nếu có localStorage thì lấy ra
+  const [darkMode, setDarkMode] = useState(() => {
+    const savedDarkMode = localStorage.getItem("darkMode");
+    return savedDarkMode ? JSON.parse(savedDarkMode) : false;
+  });
+
   const clickDarkMode = () => {
     setDarkMode((current) => !current);
+    //lưu localStorage
+    localStorage.setItem("darkMode", JSON.stringify(!darkMode));
   };
+  
+  // Lưu contacts vào localStorage mỗi khi contacts thay đổi
   useEffect(() => {
-    if (darkMode) {
+    localStorage.setItem("contacts", JSON.stringify(contacts));
+  }, [contacts]);
+
+  useEffect(() => {
+    if (darkMode === true) {
       document.documentElement.classList.add("dark");
     } else {
       document.documentElement.classList.remove("dark");

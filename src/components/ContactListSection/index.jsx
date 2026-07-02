@@ -6,7 +6,6 @@ const ContactListSection = ({
   onEditContact,
   onDeleteContact,
   darkMode,
-
 }) => {
   const [inputValue, setInputValue] = React.useState("");
 
@@ -17,7 +16,7 @@ const ContactListSection = ({
       setInputValue("");
     }
   };
-  
+
   return (
     <section className="rounded-[32px] p-6 ">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
